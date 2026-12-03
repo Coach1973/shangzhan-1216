@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+:root{--navy:#0f1a33;--navy2:#1b2a4a;--gold:#d9b46a;--paper:#f6f0e4;--red:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden}
+body{font-family:"Songti TC","PingFang TC",serif;color:#fff;position:relative;background:var(--navy);word-break:keep-all;line-break:strict}
+.sans{font-family:"PingFang TC","Heiti TC",sans-serif}
+.bg{position:absolute;inset:0;background:url(../../images/img-001-hero.webp) center/cover}
+.bg:after{content:"";position:absolute;inset:0}
+.seal{display:inline-flex;width:92px;height:92px;border:5px solid var(--red);border-radius:12px;color:var(--red);background:var(--paper);font-weight:900;font-size:44px;align-items:center;justify-content:center;transform:rotate(-6deg);line-height:1;letter-spacing:0}
+.chip{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:12px 30px;border-radius:40px;font-size:38px}
+h1{font-weight:900;line-height:1.12;letter-spacing:.02em}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{font-weight:700;letter-spacing:.04em}
+.pains{display:flex;gap:16px;flex-wrap:wrap}
+.pains span{border:2px solid rgba(217,180,106,.7);color:#f3e6c4;border-radius:10px;padding:10px 22px;font-size:34px;font-weight:600}
+.date b{color:var(--gold);font-weight:900;letter-spacing:.02em;line-height:1}
+.card{position:relative;border-radius:18px;overflow:hidden;border:5px solid var(--gold);background:#000}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.name{font-weight:900}
+.role{color:#f3e6c4;font-weight:600;white-space:nowrap}
+.qr{background:#fff;border-radius:16px;padding:0;overflow:hidden}
+.qr img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.url{font-weight:800;color:var(--gold);letter-spacing:.01em;word-break:break-all}
+
+/* 橫式 1920x1080 */
+body.h{--W:1920px;--H:1080px}
+.h .bg:after{background:linear-gradient(90deg,rgba(15,26,51,.97) 0,rgba(15,26,51,.93) 52%,rgba(15,26,51,.55) 100%)}
+.h .left{position:absolute;left:96px;top:70px;width:1000px}
+.h .tags{display:flex;align-items:center;gap:26px}
+.h h1{font-size:136px;margin-top:34px}
+.h .sub{font-size:58px;margin-top:22px}
+.h .pains{margin-top:34px}
+.h .date{position:absolute;left:96px;top:735px;display:flex;align-items:flex-end;gap:34px}
+.h .date b{font-size:210px}
+.h .date .d2{font-size:46px;font-weight:700;line-height:1.5;padding-bottom:18px}
+.h .date .d2 small{display:block;font-size:34px;font-weight:500;color:#cfd6e6}
+.h .right{position:absolute;left:1180px;top:70px;width:670px}
+.h .cards{display:flex;gap:30px}
+.h .pc{width:320px}
+.h .card{height:430px}
+.h .name{font-size:50px;margin-top:16px}
+.h .role{font-size:30px;margin-top:4px;line-height:1.35}
+.h .scan{position:absolute;left:1180px;top:790px;display:flex;gap:30px;align-items:center}
+.h .qr{width:210px;height:210px}
+.h .scan .t1{font-size:42px;font-weight:800}
+.h .scan .url{font-size:36px;margin-top:8px;line-height:1.35}
+
+/* 直式 1080x1920 */
+body.v{--W:1080px;--H:1920px}
+.v .bg{height:700px;bottom:auto}
+.v .bg:after{background:linear-gradient(180deg,rgba(15,26,51,.55) 0,rgba(15,26,51,.88) 80%,var(--navy) 100%)}
+.v .top{position:absolute;left:70px;top:70px;right:70px}
+.v .tags{display:flex;align-items:center;gap:24px}
+.v h1{font-size:132px;margin-top:40px}
+.v .sub{position:absolute;left:70px;top:560px;font-size:54px}
+.v .pains{position:absolute;left:70px;top:660px;width:940px}
+.v .pains span{font-size:34px}
+.v .date{position:absolute;left:70px;top:775px;display:flex;align-items:flex-end;gap:30px}
+.v .date b{font-size:190px}
+.v .date .d2{font-size:42px;font-weight:700;line-height:1.5;padding-bottom:16px}
+.v .date .d2 small{display:block;font-size:32px;font-weight:500;color:#cfd6e6}
+.v .cards{position:absolute;left:70px;top:985px;display:flex;gap:40px;width:940px}
+.v .pc{width:450px}
+.v .card{height:470px}
+.v .name{font-size:54px;margin-top:18px}
+.v .role{font-size:32px;margin-top:4px;line-height:1.35}
+.v .scan{position:absolute;left:0;right:0;bottom:0;height:250px;background:#fff;color:var(--navy);display:flex;gap:40px;align-items:center;padding:0 70px}
+.v .qr{width:190px;height:190px;border:3px solid var(--navy)}
+.v .scan .t1{font-size:46px;font-weight:900;color:var(--navy)}
+.v .scan .url{font-size:38px;margin-top:8px;color:var(--red);line-height:1.35}
+</style></head>
+<body class="HV">
+<div class="bg"></div>
+<div class="PH">
+</div>
+<script>
+const L=location.hash.slice(1)||'h';document.body.className=L;
+const cards=`
+<div class="pc"><div class="card"><img src="../../images/jacky-portrait.webp" style="object-position:50% 22%"></div><div class="name">顧瀚鈞 Jacky</div><div class="role sans">主講｜商業模式架構師<br>曾任國融證券董事總經理</div></div>
+<div class="pc"><div class="card"><img src="../../images/coachwu-portrait.webp" style="object-position:50% 18%"></div><div class="name">大樹教練</div><div class="role sans">與談｜人是最偉大的資源<br>培訓業 27 年</div></div>`;
+const scan=`<div class="qr"><img src="qr.png"></div><div><div class="t1 sans">掃碼報名・線上 3 小時</div><div class="url sans">event.bymyway.com/<br>curated/shangzhan-1216/</div></div>`;
+const tags=`<span class="seal">商戰</span><span class="chip sans">線上直播・雙講師</span>`;
+const pains=`<div class="pains sans"><span>紅海價格戰</span><span>詢問多、成交少</span><span>越做越忙、利潤越薄</span></div>`;
+const date=`<div class="date"><b>12/16</b><div class="d2 sans">（三）線上直播 3 小時<small>收費課程・報名後確認費用</small></div></div>`;
+const h1=`<h1>你的公司<br><em>到底值多少？</em></h1><div class="sub">商業模式與資本運作</div>`;
+if(L==='h'){document.querySelector('.PH').innerHTML=`<div class="left"><div class="tags">${tags}</div>${h1}${pains}</div>${date}<div class="right"><div class="cards">${cards}</div></div><div class="scan">${scan}</div>`}
+else{document.querySelector('.PH').innerHTML=`<div class="top"><div class="tags">${tags}</div><h1>你的公司<br><em>到底值多少？</em></h1></div><div class="sub">商業模式與資本運作</div>${pains}${date}<div class="cards">${cards}</div><div class="scan">${scan}</div>`}
+</script></body></html>
